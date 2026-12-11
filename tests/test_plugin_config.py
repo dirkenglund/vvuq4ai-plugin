@@ -43,3 +43,11 @@ def test_versions_agree_between_the_plugin_and_its_marketplace_entry():
 def test_the_readme_says_a_key_is_needed_and_where_to_get_it():
     assert "No API key needed" not in README
     assert "vvuq.dirkenglund.org/dashboard" in README
+
+
+def test_the_listing_icon_is_a_square_png_the_directory_accepts():
+    import struct
+    data = (ROOT / ".claude-plugin" / "icon.png").read_bytes()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n" and data[12:16] == b"IHDR"
+    w, h = struct.unpack(">II", data[16:24])
+    assert w == h and 512 <= w <= 2048 and len(data) < 2 * 1024 * 1024
