@@ -24,7 +24,7 @@ def test_the_server_is_streamable_http_at_the_mcp_path():
 def test_the_key_comes_from_the_users_own_config_never_from_the_repo():
     assert MCP["mcpServers"]["vvuq"]["headers"] == {"Authorization": "Bearer ${user_config.vvuq_api_key}"}
     option = PLUGIN["userConfig"]["vvuq_api_key"]
-    assert option["type"] == "string" and option["sensitive"] is True
+    assert option["type"] == "string" and option["sensitive"] is True and option["required"] is True
     assert "vvuq.dirkenglund.org/dashboard" in option["description"]
 
 
@@ -43,6 +43,9 @@ def test_versions_agree_between_the_plugin_and_its_marketplace_entry():
 def test_the_readme_says_a_key_is_needed_and_where_to_get_it():
     assert "No API key needed" not in README
     assert "vvuq.dirkenglund.org/dashboard" in README
+    # The documented way to change an option later, from inside a session, by the plugin's full id.
+    assert "/plugin configure vvuq4ai@vvuq4ai" in README
+    assert "claude plugin configure vvuq4ai`" not in README
 
 
 def test_the_listing_icon_is_a_square_png_the_directory_accepts():

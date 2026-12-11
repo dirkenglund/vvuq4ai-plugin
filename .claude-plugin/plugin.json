@@ -25,6 +25,7 @@
       "type": "string",
       "title": "VVUQ API key",
       "description": "Your VVUQ API key. Sign in with Google at https://vvuq.dirkenglund.org/dashboard to get one.",
+      "required": true,
       "sensitive": true
     }
   },

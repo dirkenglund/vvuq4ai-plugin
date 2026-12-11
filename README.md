@@ -28,7 +28,7 @@ Claude (with VVUQ): "Flagged — the accepted value is 299,792,458 m/s (0.07% er
 - Internet access (connects to `https://vvuq.dirkenglund.org/mcp/`)
 - A VVUQ API key: sign in with Google at [vvuq.dirkenglund.org/dashboard](https://vvuq.dirkenglund.org/dashboard) and copy
   your key. Claude Code asks for it when the plugin is enabled and keeps it in secure storage; it is sent only to
-  vvuq.dirkenglund.org, as `Authorization: Bearer <key>`. To change it later: `claude plugin configure vvuq4ai`.
+  vvuq.dirkenglund.org, as `Authorization: Bearer <key>`. To change it later, run `/plugin configure vvuq4ai@vvuq4ai` in a session.
 
 ## Privacy
 
