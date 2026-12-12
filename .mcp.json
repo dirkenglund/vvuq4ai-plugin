@@ -1,8 +1,11 @@
 {
   "mcpServers": {
     "vvuq": {
-      "type": "sse",
-      "url": "https://vvuq.dirkenglund.org/mcp/"
+      "type": "http",
+      "url": "https://vvuq.dirkenglund.org/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${user_config.vvuq_api_key}"
+      }
     }
   }
 }
